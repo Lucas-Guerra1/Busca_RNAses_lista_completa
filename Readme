@@ -1,0 +1,50 @@
+# Guia de Execução do Script de Alinhamento para usuários básicos.
+
+Este script automatiza a criação de sequências, indexação do genoma de referência e o alinhamento utilizando o BWA. É necessário ter o BWA instalado, um genoma de referência em formato FASTA e o script configurado.
+
+# 1. Crie uma pasta (diretório) para seu trabalho (nenhum nome de pasta ou arquivo deve ter espaço, utilize undeline "_" no lugar:
+mkdir MEU_TRABALHO
+
+# 2. Entre no diretório:
+cd MEU_TRABALHO
+
+# 3. Instalando o BWA:
+sudo apt install bwa
+## Pode pedir sua senha; digite e dê enter. Quando digitar, é normal não aparecer nada na tela, mas o terminal está registrando.
+
+# 4. Confirmando a instalação:
+bwa
+## Deve aparecer uma lista de comandos, indicando que está OK.
+
+# 5. Configuração:
+Coloque o seu arquivo de genoma (.fa ou .fasta) dentro desta pasta.
+
+# 🚀 Como Executar
+
+# Preparando o Script:
+Certifique-se de que o arquivo `alinhar_genoma.sh` está na pasta. Dê permissão de execução:
+chmod +x alinhar_genoma.sh
+
+# Para executar, utilize:
+./alinhar_genoma.sh
+
+# Para visualizar os resultados brutos:
+head -n 20 alinhamento_rnases.sam
+
+# Para organizar o resultado e facilitar o entendimento:
+(echo -e "ID_SEQUENCIA FLAG REFERENCIA POSICAO_INICIAL QUALIDADE" && grep -v "^@" alinhamento_rnases.sam | cut -f1-5) | column -t
+
+# 📖 Entendendo o Resultado:
+
+- ID_SEQUENCIA: O nome da sua amostra (query).
+- FLAG:
+    - (0): Alinhamento na fita direta (Forward).
+    - (16): Alinhamento na fita reversa (Reverse Complement).
+    - (4): A sequência não alinhou (Unmapped).
+- REFERENCIA: O nome do genoma de referência usado.
+- POSICAO_INICIAL: O local exato onde a sequência começou a alinhar.
+- QUALIDADE (MAPQ): Escala Phred.
+    - 30 a 60: Excelente (Muito confiável).
+    - 20 a 29: Razoável.
+    - < 20: Ruim/Ambíguo.
+

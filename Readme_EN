@@ -1,0 +1,49 @@
+# Execution Guide for the Alignment Script for Basic Users
+
+This script automates the creation of sequences, indexing of the reference genome, and alignment using BWA. You need to have BWA installed, a reference genome in FASTA format, and the script configured.
+
+# 1. Create a folder (directory) for your work (no folder or file name should have spaces, use an underscore "_" instead):
+mkdir MY_WORK
+
+# 2. Enter the directory:
+cd MY_WORK
+
+# 3. Installing BWA:
+sudo apt install bwa
+## It may ask for your password; type it and press enter. When typing, it is normal for nothing to appear on the screen, but the terminal is registering it.
+
+# 4. Confirming the installation:
+bwa
+## A list of commands should appear, indicating that it is OK.
+
+# 5. Configuration:
+Place your genome file (.fa or .fasta) inside this folder.
+
+# 🚀 How to Execute
+
+# Preparing the Script:
+Make sure the file `alinhar_genoma.sh` is in the folder. Grant execution permission:
+chmod +x alinhar_genoma.sh
+
+# To execute, use:
+./alinhar_genoma.sh
+
+# To view the raw results:
+head -n 20 alinhamento_rnases.sam
+
+# To organize the result and make it easier to understand:
+(echo -e "ID_SEQUENCE FLAG REFERENCE START_POSITION QUALITY" && grep -v "^@" alinhamento_rnases.sam | cut -f1-5) | column -t
+
+# 📖 Understanding the Result:
+
+- ID_SEQUENCE: The name of your sample (query).
+- FLAG:
+    - (0): Alignment on the forward strand.
+    - (16): Alignment on the reverse complement strand.
+    - (4): The sequence did not align (Unmapped).
+- REFERENCE: The name of the reference genome used.
+- START_POSITION: The exact location where the sequence started aligning.
+- QUALITY (MAPQ): Phred scale.
+    - 30 to 60: Excellent (Highly reliable).
+    - 20 to 29: Reasonable.
+    - < 20: Poor/Ambiguous.
